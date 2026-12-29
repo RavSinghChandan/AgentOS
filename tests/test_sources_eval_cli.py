@@ -47,6 +47,16 @@ def test_callable_source_fills_defaults():
     assert a.source == "v" and a.id == "v-0" and b.source == "v"
 
 
+@pytest.mark.parametrize(
+    ("content", "query"),
+    [("Ошибка оплаты после релиза", "ошибка оплаты"), ("支付 接口 超时", "支付 超时")],
+)
+def test_in_memory_source_finds_non_english_text(content, query):
+    source = InMemorySource("docs")
+    source.add(content, id="a")
+    assert [item.id for item in source.retrieve(query)] == ["a"]
+
+
 def test_benchmark_has_no_leaks_with_agentos_and_is_deterministic():
     r1 = compare(default_tasks(), budgets=(200, 500), repeats=1)
     r2 = compare(default_tasks(), budgets=(200, 500), repeats=1)

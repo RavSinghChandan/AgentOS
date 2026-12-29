@@ -17,7 +17,7 @@ from collections.abc import Callable
 
 Tokenizer = Callable[[str], int]
 
-_WORD_RE = re.compile(r"[a-z0-9]+")
+_WORD_RE = re.compile(r"[^\W_]+")  # letters and digits of any script
 
 _STOPWORD_TEXT = (
     "a an and are as at be but by for from had has have how i if in into is it its of on or "
